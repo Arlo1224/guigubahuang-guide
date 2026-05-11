@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>鬼谷八荒 · 新手完全攻略手册</title>
+<style>
+  :root {
+    --bg: #fdf6ec;
+    --card: #fffdf7;
+    --text: #3d3226;
+    --muted: #8b7a62;
+    --accent: #c43a31;
+    --accent2: #d4770a;
+    --border: #e5d5b5;
+    --tag-bg: #fef0e0;
+    --tag-text: #b85c1a;
+    --code-bg: #faf5eb;
+    --highlight: #fff3e4;
+    --table-stripe: #fdf5ea;
+    --shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: "PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.85;
+    font-size: 16px;
+  }
+
+  /* 顶部导航 */
+  nav.topbar {
+    position: sticky; top:0; z-index:100;
+    background: #fffdf7;
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    display: flex; align-items: center; gap: 20px;
+    overflow-x: auto;
+    box-shadow: var(--shadow);
+    height: 52px;
+    white-space: nowrap;
+  }
+  nav.topbar a {
+    text-decoration: none; color: var(--muted);
+    font-size: 14px; padding: 4px 10px; border-radius: 6px;
+    transition: all 0.15s;
+  }
+  nav.topbar a:hover, nav.topbar a.active { color: var(--accent); background: var(--highlight); }
+
+  /* 主体 */
+  .container { max-width: 840px; margin: 0 auto; padding: 32px 24px 80px; }
+
+  header.hero {
+    text-align: center; padding: 48px 0 36px;
+  }
+  header.hero h1 {
+    font-size: 38px; font-weight: 900; letter-spacing: 2px;
+    color: #2a1f15;
+  }
+  header.hero .sub {
+    margin-top: 10px; color: var(--muted); font-size: 15px;
+  }
+  header.hero .badge-row {
+    margin-top: 18px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;
+  }
+  .badge {
+    display: inline-block; background: var(--tag-bg); color: var(--tag-text);
+    padding: 3px 14px; border-radius: 20px; font-size: 13px; font-weight: 600;
+  }
+
+  /* 章节 */
+  section { margin-top: 14px; }
+  h2 {
+    font-size: 24px; font-weight: 800; margin: 44px 0 18px; padding-bottom: 10px;
+    border-bottom: 2px solid var(--border); color: #2a1f15;
+    display: flex; align-items: center; gap: 10px;
+  }
+  h2 .num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 32px; height: 32px; border-radius: 8px;
+    background: var(--accent); color: #fff; font-size: 16px; font-weight: 800; flex-shrink: 0;
+  }
+  h3 {
+    font-size: 19px; font-weight: 700; margin: 28px 0 12px; color: #4a3828;
+  }
+  h4 {
+    font-size: 16px; font-weight: 700; margin: 18px 0 8px; color: #63503c;
+  }
+
+  p { margin: 10px 0; }
+
+  /* 卡片 */
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 22px 24px; margin: 16px 0; box-shadow: var(--shadow);
+  }
+  .card.warn {
+    border-left: 4px solid #e8a53a;
+    background: #fffcf5;
+  }
+  .card.tip {
+    border-left: 4px solid #4a9e6e;
+    background: #f8fdf9;
+  }
+  .card.danger {
+    border-left: 4px solid var(--accent);
+    background: #fffaf9;
+  }
+  .card-title {
+    font-weight: 800; font-size: 15px; margin-bottom: 6px;
+  }
+  .card.warn .card-title { color: #b8781f; }
+  .card.tip .card-title { color: #367a52; }
+  .card.danger .card-title { color: var(--accent); }
+
+  /* 表格 */
+  table {
+    width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14px;
+    border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
+  }
+  th, td {
+    text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--border);
+  }
+  th {
+    background: #faf3e6; font-weight: 700; font-size: 13px; color: #6b5640;
+  }
+  tr:nth-child(even) td { background: var(--table-stripe); }
+
+  /* 游戏术语 */
+  code, .term {
+    font-family: inherit; font-weight: 700;
+    color: var(--accent); background: var(--code-bg);
+    padding: 1px 6px; border-radius: 4px; font-size: 0.93em;
+  }
+  .tier { font-weight:800; }
+  .tier-t0 { color:#c43a31; }
+  .tier-t1 { color:#d4770a; }
+  .tier-t2 { color:#8b7a62; }
+
+  /* 步骤列表 */
+  ol.steps { counter-reset: step; list-style: none; padding-left: 0; }
+  ol.steps li { counter-increment: step; padding: 10px 0 10px 44px; position: relative; }
+  ol.steps li::before {
+    content: counter(step);
+    position: absolute; left: 0; top: 10px;
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--accent); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 800;
+  }
+
+  /* 列表 */
+  ul { padding-left: 22px; margin: 8px 0; }
+  li { margin: 5px 0; }
+
+  /* 流派标签 */
+  .build-tag {
+    display: inline-block; background: #fbecec; color: #b53a3a;
+    padding: 2px 10px; border-radius: 4px; font-size: 13px; font-weight: 700;
+  }
+
+  /* 响应式 */
+  @media (max-width: 640px) {
+    .container { padding: 16px 14px 60px; }
+    header.hero h1 { font-size: 28px; }
+    h2 { font-size: 20px; }
+    table { font-size: 12px; }
+    th, td { padding: 7px 8px; }
+  }
+
+  /* 打印 */
+  @media print {
+    nav.topbar { display: none; }
+    body { font-size: 13px; background: #fff; }
+    .card { box-shadow: none; break-inside: avoid; }
+    h2 { break-after: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="topbar" id="topbar">
+  <a href="#intro">简介</a>
+  <a href="#ch1">建号入门</a>
+  <a href="#ch2">境界突破</a>
+  <a href="#ch3">必知必会</a>
+  <a href="#ch4">火剑流攻略</a>
+  <a href="#ch5">参考来源</a>
+</nav>
+
+<div class="container">
+
+<!-- ========== 头部 ========== -->
+<header class="hero" id="intro">
+  <h1>鬼谷八荒 · 新手完全攻略手册</h1>
+  <p class="sub">从零开始修仙——建号、突破、火剑流，一篇全通</p>
+  <div class="badge-row">
+    <span class="badge">新手通用</span>
+    <span class="badge">火剑流专精</span>
+    <span class="badge">洪荒难度适用</span>
+  </div>
+  <p style="margin-top:16px;color:var(--muted);font-size:14px;">
+    内容整理自 TapTap 鬼谷八荒论坛多位大神攻略，整合校对，省去跳转阅读的麻烦。<br>
+    适用版本：含 DLC 完整版（攻略截至 2025年6月）
+  </p>
+</header>
+
+<!-- ================================================================ -->
+<!-- 第一章：建号入门 -->
+<!-- ================================================================ -->
+<section id="ch1">
+<h2><span class="num">1</span> 建号入门</h2>
+
+<h3>1.1 难度选择</h3>
+<p>提供<code>普通</code>、<code>困难</code>、<code>极难</code>、<code>地狱</code>、<code>洪荒</code>五档。</p>
+<div class="card tip">
+  <div class="card-title">新手建议</div>
+  第一遍选<code>普通</code>或<code>困难</code>，复活时间短。这游戏意外死亡非常频繁（各种事件、Boss秒杀），等熟悉机制后再挑战高难度。洪荒难度下面有专门章节说明。
+</div>
+
+<h3>1.2 捏脸数据</h3>
+<p>新手不要花太多时间捏脸，先保证 <code>魅力</code> 刷到<strong>超凡</strong>或<strong>仙姿</strong>即可（魅力高 NPC 对你态度好，有人救你）。以下是亲测好看的高魅力数据：</p>
+<table>
+  <tr><th>部位</th><th>男性</th><th>女性</th></tr>
+  <tr><td>帽子</td><td>3</td><td>3</td></tr>
+  <tr><td>前发</td><td>13</td><td>25</td></tr>
+  <tr><td>后发</td><td>8</td><td>2</td></tr>
+  <tr><td>眼睛</td><td>3</td><td>2</td></tr>
+  <tr><td>眉毛</td><td>11</td><td>2</td></tr>
+  <tr><td>嘴巴</td><td>16</td><td>5</td></tr>
+  <tr><td>鼻子</td><td>2</td><td>-</td></tr>
+  <tr><td>脸型</td><td>10</td><td>2</td></tr>
+  <tr><td>后背</td><td>7</td><td>7</td></tr>
+  <tr><td>衣服</td><td>31</td><td>31</td></tr>
+  <tr><td>脸饰</td><td>24</td><td>-</td></tr>
+</table>
+<div class="card warn">
+  <div class="card-title">性格词条</div>
+  选偏正向的性格，新手不建议挑战邪道角色。
+</div>
+
+<h3>1.3 属性面板（核心）</h3>
+<p>点击左上角第二个圆形按钮切换到属性面板，反复随机刷新。以下是<strong>必须达到</strong>的数值：</p>
+<table>
+  <tr><th>属性</th><th>目标</th><th>说明</th></tr>
+  <tr><td>攻击</td><td>≥ 30</td><td>前期一两剑一个小怪</td></tr>
+  <tr><td>悟性</td><td>≥ 90</td><td>影响功法修炼速度，后期极难提升</td></tr>
+  <tr><td>功法-剑法</td><td>最高属性</td><td>决定新手村送什么橙武（弹幕+追踪，新手友好）</td></tr>
+  <tr><td>灵根-水或火</td><td>≥ 20</td><td>影响对应属性流派启动</td></tr>
+  <tr><td>幸运</td><td>尽量高</td><td>影响装备质量和随机事件，后期极难提升</td></tr>
+</table>
+
+<h3>1.4 先天气运</h3>
+<p>品质排序：<span class="tier tier-t0">红色（神）</span> &gt; <span class="tier tier-t1">橙色（仙）</span> &gt; <span class="tier tier-t2">紫色（圣）</span> &gt; 蓝色 &gt; 绿色 &gt; 白色</p>
+<p><strong>不一定要追求三红</strong>，关键是加成内容是否实用：</p>
+
+<table>
+  <tr><th>梯度</th><th>气运</th><th>核心加成</th></tr>
+  <tr><td><span class="tier tier-t0">T0</span></td><td>鬼谷外门</td><td>攻击+10，悟性+30，声望+150，魅力+100</td></tr>
+  <tr><td><span class="tier tier-t0">T0</span></td><td>武圣降临</td><td>强力战斗向加成</td></tr>
+  <tr><td><span class="tier tier-t0">T0</span></td><td>人族圣体</td><td>综合属性全面加成</td></tr>
+  <tr><td><span class="tier tier-t1">T1</span></td><td>绝世聪慧</td><td>悟性直接变为150（副作用：心情-30，魅力-100）</td></tr>
+  <tr><td><span class="tier tier-t1">T1</span></td><td>天命之子</td><td>幸运+50，脚力+100，魅力+200 <strong>幸运之王</strong></td></tr>
+  <tr><td><span class="tier tier-t1">T1</span></td><td>武法灵童</td><td>减武技CD</td></tr>
+  <tr><td><span class="tier tier-t1">T1</span></td><td>剑痴</td><td>剑法资质加成</td></tr>
+  <tr><td><span class="tier tier-t1">T1</span></td><td>武器大师</td><td>武器类加成</td></tr>
+  <tr><td><span class="tier tier-t1">T1</span></td><td>乐天一派</td><td>幸运+30，魅力+200，脚力+100</td></tr>
+  <tr><td><span class="tier tier-t1">T1</span></td><td>天妒英才</td><td>悟性+30，修为+20%（副作用：寿命-20，健康-20）</td></tr>
+  <tr><td><span class="tier tier-t2">T2</span></td><td>疾风迅雷</td><td>速度向加成</td></tr>
+</table>
+
+<div class="card tip">
+  <div class="card-title">推荐组合</div>
+  <strong>方案一（均衡型）</strong>：天命之子 + 鬼谷外门 + 阴阳眼/莲花剑意<br>
+  <strong>方案二（纯悟性）</strong>：绝世聪慧 + 鬼谷外门 + 三清道童 —— 悟性可冲到180<br>
+  <strong>方案三（纯幸运）</strong>：天命之子 + 乐天一派 + 阴阳眼 —— 幸运冲180<br><br>
+  不必刷到完美，<strong>差不多就进游戏</strong>，别把时间耗在摇骰子上。
+</div>
+
+<h3>1.5 神器选择</h3>
+<table>
+  <tr><th>神器</th><th>功能</th><th>定位</th></tr>
+  <tr><td>双鱼佩</td><td>赠送他人，可召唤大佬帮忙战斗</td><td>软饭流首选</td></tr>
+  <tr><td>昊天眼</td><td>发现妖兽弱点，辅助逃跑</td><td>生存辅助</td></tr>
+  <tr><td>炼妖壶</td><td>收服妖兽当宠物战斗+挂机采集材料</td><td>减负护肝，新手强烈推荐</td></tr>
+</table>
+<div class="card tip">
+  <div class="card-title">强烈推荐：炼妖壶</div>
+  Boss 打到残血收服 → 选一只帮忙战斗（出战按钮在技能键旁），其余派遣出去采集材料。挂机收益极高，突破境界能节约约<strong>一半</strong>的工作量。普通/困难难度完全不需要双鱼佩的软饭打法。
+</div>
+
+<h3>1.6 新手村隐藏任务（关键流程）</h3>
+<p>这个流程决定你是否能拿到第一把<code>橙色武器</code>，必须严格执行：</p>
+
+<ol class="steps">
+  <li>进入大地图，系统让做什么就做什么，来到<strong>愚村</strong></li>
+  <li>触发主线，去<strong>太行山</strong>调查</li>
+  <li>太行山洞穴触发与<strong>武罗</strong>的战斗 —— <strong>必须输掉</strong>，才能触发隐藏任务</li>
+  <li>输掉后去客栈休息、修炼，遇到奸商卖聚气丹 → <strong>拒绝他</strong></li>
+  <li>回城镇——坊市买丹药，琅琊阁买秘籍</li>
+  <li>突破境界、修炼技能（按教程走）</li>
+  <li>学习技能降低心情后，用背包道具回复</li>
+  <li>酒馆出现紫色感叹号 → 打探消息，触发<strong>蔡府千金任务</strong>并接受</li>
+  <li>去擎天寨 → 先选「与之交涉」→ 然后屠灭山贼</li>
+  <li>听完遗言，将山贼埋葬</li>
+  <li>去愚村找他母亲，给<strong>800灵石</strong></li>
+  <li>去小镇找蔡家女子，把<strong>朱钗和书</strong>给她</li>
+  <li>任务看似结束，<strong>先不要打武罗</strong>！四处闲逛把这个月渡过去</li>
+  <li>任务真正完成后获得<strong>橙色武器</strong>（类型取决于你最高的功法属性——剑高给剑）</li>
+  <li>在技能中修炼，把橙武练满；魂石不足去副本刷</li>
+  <li>击败武罗后<strong>不要杀它</strong> → 触发对战树妖</li>
+  <li>树妖打残血 → 右下角出现收服按钮 → <strong>收入炼妖壶</strong></li>
+  <li>炼化树妖 → 放入历练小队 → 选择「了解世界」→ 出门挂机收集筑基材料</li>
+  <li>回去找武罗交任务 → 出现传送阵 → 离开新手村</li>
+</ol>
+
+<div class="card danger">
+  <div class="card-title">容易漏的坑</div>
+  <ul>
+    <li>武罗第一次战斗<strong>必须输</strong>，赢了就无法触发后续隐藏</li>
+    <li>给山贼母亲的钱必须给，蔡家女子的朱钗和书必须送</li>
+    <li>橙武任务完成后<strong>必须等一个月</strong>让任务完全结算</li>
+    <li>击败武罗后<strong>别杀</strong>，杀了他就没有树妖了</li>
+  </ul>
+</div>
+</section>
+
+<!-- ================================================================ -->
+<!-- 第二章：境界突破 -->
+<!-- ================================================================ -->
+<section id="ch2">
+<h2><span class="num">2</span> 境界突破指南</h2>
+
+<h3>2.1 突破筑基（炼气 → 筑基）</h3>
+<p>完成新手村后进入后羿射日主线，击败一次三足金乌后，被要求突破筑基。</p>
+
+<h4>天道筑基所需材料</h4>
+<table>
+  <tr><th>材料类型</th><th>数量</th><th>获取途径</th></tr>
+  <tr><td>天材地宝</td><td>3种各1个</td><td>通灵秘境（需500灵石开启费）</td></tr>
+  <tr><td>灵气</td><td>6种各1个</td><td>特殊地形击败Boss（完整灵气）或碎片合成</td></tr>
+</table>
+
+<h4>开图技巧</h4>
+<ul>
+  <li>每月初传闻会提示「XX附近刷出Boss」</li>
+  <li><strong>石阵</strong>能清除附近战争迷雾</li>
+  <li><strong>路标</strong>可查看附近城镇和宗门位置</li>
+  <li>先到城镇，绕城一圈打开迷雾，会发现特殊地形</li>
+</ul>
+
+<h4>突破流程</h4>
+<ol>
+  <li>先打通灵秘境，途中遇到地形Boss就刷</li>
+  <li>最后缺什么刷碎片补（100碎片可在工坊合成一个灵气）</li>
+  <li>集齐9样材料 → 修炼到<strong>炼气后期</strong></li>
+  <li><strong>带上造化丹</strong> → 点击突破</li>
+  <li>雷劫：到处跑 + 嗑药回血即可</li>
+  <li>成功后选择<strong>逆天改命</strong></li>
+</ol>
+
+<div class="card warn">
+  <div class="card-title">灵气存放</div>
+  打到的灵气先存<strong>建木</strong>里，免得丢失。
+</div>
+
+<h4>逆天改命推荐（筑基期）</h4>
+<table>
+  <tr><th>适合流派</th><th>推荐</th></tr>
+  <tr><td>剑修</td><td>小李系列、剑灵系列、红尘系列、武法系列、兵刃专精</td></tr>
+  <tr><td>通用</td><td>脚底抹油、极速代谢、跟屁虫系列、菊花残系列、血魔系列</td></tr>
+  <tr><td>前期过渡</td><td>水力四射（前中期极好用，后期可洗）</td></tr>
+</table>
+<p>如果9个都选不出能用的，用<strong>造化丹</strong>刷新。</p>
+
+<h3>2.2 突破结晶（筑基 → 结晶）</h3>
+
+<h4>突破前必须换功法</h4>
+<div class="card danger">
+  <div class="card-title">重要</div>
+  突破结晶前<strong>必须先更换筑基期功法</strong>，否则你的实力仍是炼气水准，打秘境会极度刮痧。
+</div>
+<ul>
+  <li>琅琊阁 4-6 层出售筑基期功法</li>
+  <li>或用<strong>醍醐宝典</strong>将炼气功法升级为筑基功法</li>
+  <li>新手村橙武可用宝典升级（橙武不好拿，别换）</li>
+</ul>
+
+<h4>获取化晶丹（三种途径）</h4>
+<table>
+  <tr><th>途径</th><th>难度</th><th>说明</th></tr>
+  <tr><td>炼妖壶挂机</td><td>★☆☆</td><td>炼妖壶开局可白捡，通常一品品质</td></tr>
+  <tr><td>宗门兑换</td><td>★★☆</td><td>加入宗门后在聚宝仙楼用门派贡献兑换</td></tr>
+  <tr><td>自己炼制</td><td>★★★</td><td>需丹方+霓裳草×50+茯神×50+三格炼丹炉（去华封州买）</td></tr>
+</table>
+
+<h4>宗门选择注意事项</h4>
+<div class="card warn">
+  <div class="card-title">宁缺毋滥</div>
+  查看宗门主修功法，<strong>必须包含你的最高资质功法</strong>。宗门兑换围绕主修展开，不匹配则入门毫无意义。想改主修需要退宗（被全宗追杀）或者自己当宗主。<br><br>
+  <strong>宁可不加宗门，也别随便找一个凑数。</strong>
+</div>
+
+<h4>特殊事件：大能传功（可遇不可求）</h4>
+<p>永宁州闲逛有机会触发登仙大佬直接帮忙突破到结晶，附赠结晶期橙武+紫色法宝。若有双鱼佩，此后多一个登仙打手。如果遇不到，就老老实实炼丹。</p>
+
+<h3>2.3 突破材料最优选择</h3>
+<p><strong>全选橙红色并非最优</strong>。暴击倍率（爆伤）的后期增伤收益远超那100多点攻击力。优先选择带暴击倍率属性的材料：</p>
+<table>
+  <tr><th>境界</th><th>推荐材料</th><th>替换掉</th></tr>
+  <tr><td>筑基</td><td>葬沙骨、朝夕露、暖玉</td><td>千年钟乳</td></tr>
+  <tr><td>结晶</td><td>夕颜、鬼哭藤、北冥幽魄、凤凰果</td><td>绮罗幽香</td></tr>
+  <tr><td>金丹</td><td>九彩铃兰、冰葵、蚀心菇、荆棘血藤、天焱真火</td><td>东海明珠</td></tr>
+  <tr><td>具灵</td><td>龙骨青金、妖血石、悟心珠、太阴真火</td><td>地火石</td></tr>
+  <tr><td>元婴</td><td>红玉珊瑚、弱水、阳炎精金、碧落黄泉、镇魂之花</td><td>九天断魂</td></tr>
+</table>
+
+<h3>2.4 各境界战力养成标准</h3>
+<table>
+  <tr><th>境界</th><th>武技+绝技</th><th>心法</th><th>身法+神通</th></tr>
+  <tr><td>练气/筑基</td><td>紫色以上</td><td>攻击/防御 紫色以上</td><td>身法 蓝色以上</td></tr>
+  <tr><td>结晶/金丹/具灵</td><td>全部红色</td><td>攻击/防御/血量 拉满红色</td><td>橙色及以上</td></tr>
+  <tr><td>元婴及以后</td><td>全部红色</td><td>血量/攻击/防御 每境界拉满</td><td>全部红色</td></tr>
+</table>
+
+<div class="card tip">
+  <div class="card-title">刷红色资源技巧</div>
+  红武技/绝技/攻击/防御/血量 → <strong>打大妖兽</strong>（强烈建议开双倍掉落），SL刷出所需。<br>
+  红身法/灵力/念力/秘卷/神功/大法/神通 → <strong>当宗主</strong>，宗门藏经阁只留自己流派，名誉越高越容易出红色。<br>
+  道点 → 永宁州<strong>琼芳仙祠</strong>，每月供奉两本红色秘籍换大量道心果。
+</div>
+</section>
+
+<!-- ================================================================ -->
+<!-- 第三章：新手必知必会 -->
+<!-- ================================================================ -->
+<section id="ch3">
+<h2><span class="num">3</span> 新手必知必会</h2>
+
+<h3>3.1 入坑十二条</h3>
+
+<div class="card">
+  <div class="card-title">1. 开局天赋数值</div>
+  攻击 30 + 悟性 90 以上即可，不要没完没了摇骰子。魅力太高反而不利——向道友「借」东西更容易被发现。
+</div>
+
+<div class="card">
+  <div class="card-title">2. 功法选择原则</div>
+  以属性面板最高资质为准。想玩剑修 → <strong>剑法资质必须高于其他资质及灵根</strong>。
+</div>
+
+<div class="card">
+  <div class="card-title">3. 道侣最佳性格</div>
+  <strong>孤僻 + 情种</strong> 是最佳组合。情种容易结道侣、注重互动；孤僻防止被绿。道侣修为需金丹以上才能救你。
+</div>
+
+<div class="card">
+  <div class="card-title">4. 快速刷Boss</div>
+  <strong>祈天符</strong>可更改天气，放在灵气聚地处改变天气即可刷新Boss获得灵珠。没符可以去城里向道友「借」。
+</div>
+
+<div class="card">
+  <div class="card-title">5. 宗门策略（省肝核心）</div>
+  <strong>结晶之前</strong>找一个名字后面<strong>没有「分舵」</strong>的小宗门。打一个很弱的传承守卫，赢了就能当上宗主——宗门内零元购，红书自由。<br>
+  ⚠️ 有分舵的宗门无法通过此方式当宗主。
+</div>
+
+<div class="card">
+  <div class="card-title">6. 好感度技巧</div>
+  送<strong>红书</strong>给普通NPC加大量好感。<strong>天骄不要送红书</strong>——他们只收祈天符和各类避妖符（如雷泽避妖符，城镇有卖）。
+</div>
+
+<div class="card">
+  <div class="card-title">7. 宗门拉人</div>
+  异性可直接结道侣拉进宗门（即便是敌对宗门的人也行）。散修好感度 2♥ 以上即可拉入。
+</div>
+
+<div class="card">
+  <div class="card-title">8. 前期心法</div>
+  优先选名字后面带<strong>「劲」</strong>的功法，即使是蓝色品质也能带来不错的开荒体验。
+</div>
+
+<div class="card">
+  <div class="card-title">9. 前期灵石获取</div>
+  去各个城镇找<strong>神匠门徒</strong>，「借」他们的法宝，一个卖 2500 灵石。<br>
+  ⚠️ 尽量别杀——打死小的惹来老的；但人际关系里没关联的人就无所谓。
+</div>
+
+<div class="card">
+  <div class="card-title">10. 机遇事件</div>
+  <ul>
+    <li>筑基期待太久 → 触发大佬传功直接升结晶</li>
+    <li><strong>青马妖兽不要杀</strong>，选择帮助，它会一直陪你升级并送材料</li>
+    <li>有人让你拜他为义兄 → <strong>一定要拜</strong>，会送很多东西</li>
+  </ul>
+</div>
+
+<div class="card">
+  <div class="card-title">11. 小师妹/师兄</div>
+  加入宗门后异性天骄对你有好感。<strong>保护ta到金丹期</strong>，否则无法救活。结道侣后ta会告诉你某道友和别人双修了让你分手——不分的话ta会离开。
+</div>
+
+<div class="card">
+  <div class="card-title">12. 逆天改命推荐</div>
+  <strong>前期过渡</strong>：水力四射；<strong>通用</strong>：血灵系列；<strong>宗门获取</strong>：杀心骤起、虎魄龙魂（拍卖会买太古残卷，在宗门突破获得）。
+</div>
+
+<h3>3.2 洪荒难度注意事项</h3>
+<div class="card warn">
+  <div class="card-title">洪荒特别提醒</div>
+  <ul>
+    <li>第一次玩洪荒<strong>必须带炼妖壶</strong>——绝对的减负护肝利器</li>
+    <li>除练气、筑基外，<strong>所有境界必须拉满全红的武技、绝技、攻击和防御</strong></li>
+    <li>攻击和防御心法的<strong>有效词条越多越好</strong>，成长词条优先</li>
+    <li>有噬魂剑和炼妖壶可适当降低战力需求</li>
+  </ul>
+</div>
+
+<h3>3.3 核心道具说明</h3>
+<table>
+  <tr><th>道具</th><th>作用</th><th>获取</th></tr>
+  <tr><td>界元石</td><td>合并两个功法的词条，合成完美词条</td><td>城镇琅琊阁（偶次境界时）</td></tr>
+  <tr><td>醍醐宝典</td><td>将奇次境界功法升级到偶次境界</td><td>大妖兽（红色）/特殊地形Boss（橙色）</td></tr>
+  <tr><td>造化丹</td><td>突破时刷新逆天改命选项</td><td>拍卖会、任务、商店</td></tr>
+  <tr><td>祈天符</td><td>更改天气，刷新特殊地形Boss</td><td>向道友「借」、商店</td></tr>
+</table>
+
+<div class="card tip">
+  <div class="card-title">界元石 + 醍醐宝典联动</div>
+  举例：筑基升结晶期打炼狱当康刷到好的结晶武技，升到金丹后 → 用<strong>醍醐宝典</strong>将结晶功法升到金丹 → 再用<strong>界元石</strong>合并两个功法，达到最佳词条组合。
+</div>
+</section>
+
+<!-- ================================================================ -->
+<!-- 第四章：火剑流完全攻略 -->
+<!-- ================================================================ -->
+<section id="ch4">
+<h2><span class="num">4</span> 火剑流完全攻略</h2>
+<p><span class="build-tag">火剑流</span> 当前版本最强输出流派之一，核心逻辑：<strong>火身法产生烈焰 → 火秘卷增伤叠加 → 剑系流血减CD → 身法高频释放 → 伤害滚雪球</strong>。大成后身法释放瞬间 Boss 被秒杀。</p>
+
+<h3>4.1 技能配置</h3>
+<table>
+  <tr><th>槽位</th><th>功法</th><th>必须有</th><th>最好有</th></tr>
+  <tr>
+    <td>武技</td>
+    <td><code>月影剑</code></td>
+    <td>流血效果、流血层数</td>
+    <td>剑数量、减冷却</td>
+  </tr>
+  <tr>
+    <td>绝技</td>
+    <td><code>绝影剑</code></td>
+    <td><strong>引爆流血后减身法CD</strong>（绝对核心）</td>
+    <td>减冷却</td>
+  </tr>
+  <tr>
+    <td>身法</td>
+    <td><code>火身法</code></td>
+    <td><strong>火狐消失产生烈焰</strong>、冷却时间</td>
+    <td>火狐数量、减少灵力消耗</td>
+  </tr>
+  <tr>
+    <td>神通</td>
+    <td><code>烈火凤</code></td>
+    <td>持续时间、烈焰中敌人伤害降低</td>
+    <td>其他锦上添花即可</td>
+  </tr>
+</table>
+
+<div class="card danger">
+  <div class="card-title">火身法关键细节</div>
+  <ul>
+    <li>火剑主要伤害来源是<strong>贴脸火身法</strong>，而非绝影剑。有火狐伤害词条的身法，输出是同阶绝影剑的约 <strong>3.5 倍</strong></li>
+    <li><strong>身法持续时间</strong>和<strong>火狐奔跑距离</strong>词条 <strong>一定不要</strong>——它们会让你身法间隔超过5秒，导致增伤断档</li>
+    <li>两次身法落地间隔必须控制在 <strong>5秒以内</strong></li>
+  </ul>
+</div>
+
+<h3>4.2 心法配置</h3>
+<table>
+  <tr><th>心法</th><th>类型</th><th>核心词条</th></tr>
+  <tr>
+    <td>秘卷</td>
+    <td><code>火秘卷</code> ⭐核心中的核心</td>
+    <td><strong>每生成一团烈焰，自身伤害提升8%，持续5秒</strong><br>这是火剑增伤的根源，必须参悟刷满</td>
+  </tr>
+  <tr>
+    <td>神功</td>
+    <td><code>剑神功</code></td>
+    <td>使用身法减少绝技冷却</td>
+  </tr>
+  <tr>
+    <td>大法</td>
+    <td><code>剑大法</code>（或火大法）</td>
+    <td>减少武技/身法/绝技冷却CD</td>
+  </tr>
+  <tr>
+    <td>劲</td>
+    <td>攻击向心法</td>
+    <td>前期蓝色带「劲」即可过渡</td>
+  </tr>
+  <tr>
+    <td>经/诀</td>
+    <td>血量和灵力</td>
+    <td>堆数值，降低成型难度</td>
+  </tr>
+</table>
+
+<h3>4.3 增伤循环机制</h3>
+<div class="card">
+  <p><strong>静态减CD</strong>：剑大法双减身法CD + 火身法自带减CD</p>
+  <p><strong>动态减CD</strong>：月影剑叠流血 → 绝影剑引爆流血 → 减少身法CD</p>
+  <p><strong>增伤叠层</strong>：火狐消失生成烈焰 → 触发火秘卷增伤8%/团 → 身法CD短于5秒不断续时间叠层 → 伤害滚雪球</p>
+  <p style="margin-top:10px;color:var(--accent);font-weight:700;">最终效果：身法释放的一瞬间，Boss被秒杀。</p>
+</div>
+
+<h3>4.4 逆天改命完整指南</h3>
+
+<h4>高优先级（必拿）</h4>
+<table>
+  <tr><th>逆天改命</th><th>作用</th><th>说明</th></tr>
+  <tr><td>天地同寿</td><td>濒死无敌+百分比伤害</td><td><strong>必拿</strong>。配合火增伤自爆瞬秒Boss，日常也能炸掉半管血</td></tr>
+  <tr><td>凝元寂灭</td><td>锁定受伤上限</td><td>极大提升洪荒容错率，建议<strong>元婴之前获取</strong></td></tr>
+  <tr><td>血魔入门/进阶/大法</td><td>吸血</td><td>大成前拿1-2个，大成后1个就够</td></tr>
+  <tr><td>血灵入门/进阶/精通</td><td>以血代蓝</td><td>要么拿1个（仅获功能），要么拿3个（获20%CD）。<strong>前期别多拿，成型前毫无价值</strong></td></tr>
+</table>
+
+<h4>中优先级（锦上添花）</h4>
+<table>
+  <tr><th>逆天改命</th><th>评价</th></tr>
+  <tr><td>杀心骤起</td><td>5秒高爆发，但火剑伤害最高的永远是下一轮，不适合等CD打法</td></tr>
+  <tr><td>震天怒啸</td><td>受伤10%降敌伤害20%，叠至-60%，保命向可选</td></tr>
+  <tr><td>地火明夷</td><td>无条件放神通，操作越熟练价值越高</td></tr>
+</table>
+
+<h4>低优先级（不推荐）</h4>
+<table>
+  <tr><th>逆天改命</th><th>原因</th></tr>
+  <tr><td>武法系（三个）</td><td><strong>火剑不依赖武技输出</strong>。火狐奔跑时武技停掉，落地后半秒才能叠上流血。论坛一切教火剑带武法的攻略都<strong>是错的</strong></td></tr>
+  <tr><td>多灵共生系</td><td>火剑主要输出是身法而非绝技。限伤Boss可用剑一仙法替代</td></tr>
+  <tr><td>七星剑瀑</td><td>看着帅，实际效果一般</td></tr>
+  <tr><td>水力四射</td><td>后期纯玩具</td></tr>
+</table>
+
+<div class="card tip">
+  <div class="card-title">宗门逆天获取技巧</div>
+  永宁州极大概率刷出凝元寂灭或天地同寿。太古残卷在拍卖会上的结果是<strong>可以SL</strong>的（洪荒突破逆天不能SL，但残卷可以）。每次搬迁宗门，下次拍卖会会刷出新的太古残卷。羽化、登仙后不能用宗门逆天，须在<strong>悟道及之前用完</strong>。
+</div>
+
+<h3>4.5 神魂 · 道界 · 冥羽</h3>
+<table>
+  <tr><th>系统</th><th>推荐</th><th>说明</th></tr>
+  <tr><td>神魂</td><td><strong>玄龟</strong>（首选）/ 蛟龙 / 勾陈</td><td>玄龟提容错率；没血魔选三刀领域；没血灵选勾陈（Boss蓝无限，一秒满蓝）</td></tr>
+  <tr><td>道界</td><td><strong>三剑</strong></td><td>速通150层，输出够快、叠Buff够快</td></tr>
+  <tr><td>领域</td><td><strong>三拳</strong>（首选）/ 三刀</td><td>三拳提容错率，三刀带吸血</td></tr>
+  <tr><td>冥羽</td><td><strong>烛照</strong> / 青鸾 / 凤凰</td><td>烛照最具价值：4次身法触发，300次伤害+180%伤害<strong>乘算</strong>。青鸾和凤凰不出错但平庸</td></tr>
+</table>
+
+<h3>4.6 战斗操作手法</h3>
+<div class="card">
+  <ol>
+    <li>月影剑打到Boss挂流血</li>
+    <li>绝影剑起手（引爆流血减身法CD）</li>
+    <li>火身法 → 火身法（连续两次贴脸释放）</li>
+    <li>绝影剑</li>
+    <li>回到步骤3循环 —— Boss原地挂机，无限叠增伤直到秒杀</li>
+  </ol>
+  <p style="margin-top:8px;color:var(--muted);">火身法导致Boss丢失目标原地不动，比风剑（Boss正常放技能）安全得多。但<strong>禁身法的Boss</strong>打不了，破防即可通吃其余所有。</p>
+</div>
+
+<h3>4.7 常见误区汇总</h3>
+<table>
+  <tr><th>误区</th><th>正解</th></tr>
+  <tr><td>不刷「生成烈焰团加伤」词条</td><td>这个词条是火剑流派的<strong>基石</strong>，没它就没有火剑。必须参悟刷满8%</td></tr>
+  <tr><td>武法系逆天拿满</td><td>火剑不依赖武技，武法收益极低。前期拿一两个过渡可以，后期换掉</td></tr>
+  <tr><td>把绝影剑当主输出</td><td>火剑至少70%输出来自<strong>贴脸火身法</strong>。火狐伤害词条重要性仅次于烈焰增伤</td></tr>
+  <tr><td>带身法持续时间/火狐奔跑距离</td><td><strong>一定不要</strong>这两个词条。它们会让身法间隔超5秒，增伤断档</td></tr>
+  <tr><td>逆天只堆输出</td><td>火剑不缺伤害，缺容错率。天地同寿、凝元寂灭、玄龟神魂、三拳领域优先</td></tr>
+  <tr><td>刷不到血魔/血灵就放弃</td><td>无血魔 → 三刀领域；无血灵 → 勾陈神魂（Boss蓝无限，触发即满蓝）</td></tr>
+  <tr><td>全选最高品质突破材料</td><td>暴击倍率收益远超攻击力，优先选带爆伤属性的材料</td></tr>
+  <tr><td>盲目照抄成熟存档</td><td>理解每个选择的原因比复制配置更重要。血灵前期多拿会导致结晶金丹期卡关</td></tr>
+</table>
+
+<h3>4.8 火剑流优缺点总结</h3>
+<table>
+  <tr><th style="width:50%">优点</th><th style="width:50%">缺点</th></tr>
+  <tr>
+    <td>
+      ✅ 超高爆发，秒杀级输出<br>
+      ✅ Boss丢失目标原地挂机，极安全<br>
+      ✅ 增伤无限叠加，越打越猛<br>
+      ✅ 技能互相增益形成闭环
+    </td>
+    <td>
+      ❌ 灵力消耗极大，需配套回蓝方案<br>
+      ❌ 秘籍需求高：流血月影+减CD绝影+火狐数量火身法+火秘卷<br>
+      ❌ 无敌帧比水剑/风剑更少<br>
+      ❌ 对禁身法Boss无能为力
+    </td>
+  </tr>
+</table>
+</section>
+
+<!-- ================================================================ -->
+<!-- 第五章：参考来源 -->
+<!-- ================================================================ -->
+<section id="ch5">
+<h2><span class="num">5</span> 参考来源</h2>
+<p>本手册内容整合自 TapTap 鬼谷八荒论坛，感谢以下攻略作者：</p>
+<table>
+  <tr><th>攻略名称</th><th>作者</th><th>原始链接</th></tr>
+  <tr><td>保姆级开局教程·建号篇</td><td>TapTap作者</td><td><a href="https://www.taptap.cn/moment/619218454632727148" target="_blank">查看原文</a></td></tr>
+  <tr><td>筑基+结晶突破指南</td><td>TapTap作者</td><td><a href="https://www.taptap.cn/moment/619584833969981536" target="_blank">查看原文</a></td></tr>
+  <tr><td>游戏界面及开局介绍</td><td>兰君</td><td><a href="https://www.taptap.cn/moment/619111330405682745" target="_blank">查看原文</a></td></tr>
+  <tr><td>萌新入坑十二条</td><td>檬涩味</td><td><a href="https://www.taptap.cn/moment/619620312786405146" target="_blank">查看原文</a></td></tr>
+  <tr><td>先天气运推荐</td><td>TapTap作者</td><td><a href="https://www.taptap.cn/moment/555930420181471224" target="_blank">查看原文</a></td></tr>
+  <tr><td>洪荒难度丝滑开局</td><td>TapTap作者</td><td><a href="https://www.taptap.cn/moment/624943721179254766" target="_blank">查看原文</a></td></tr>
+  <tr><td>开局先天特质介绍</td><td>TapTap作者</td><td><a href="https://www.taptap.cn/moment/632544552271480083" target="_blank">查看原文</a></td></tr>
+  <tr><td>突破材料怎么选</td><td>TapTap作者</td><td><a href="https://www.taptap.cn/moment/626788379828158561" target="_blank">查看原文</a></td></tr>
+  <tr><td>火剑流 ① ③ ④</td><td>TapTap作者</td><td><a href="https://www.taptap.cn/moment/619147536988376225" target="_blank">查看原文</a></td></tr>
+  <tr><td>火剑流避坑 ① ②</td><td>TapTap作者</td><td><a href="https://www.taptap.cn/moment/622213809209082574" target="_blank">查看原文</a></td></tr>
+  <tr><td>攻略合集（全系列导航）</td><td>爱玩游戏的吐鲁番</td><td><a href="https://www.taptap.cn/moment/620997299807456585" target="_blank">查看原文</a></td></tr>
+</table>
+<p style="margin-top:16px;color:var(--muted);font-size:13px;">如原作者对内容引用有疑问，可联系删除。本手册仅供学习参考，不涉及商业用途。</p>
+</section>
+
+</div>
+
+</body>
+</html>
